@@ -1,0 +1,42 @@
+[
+  {
+    "path": "XCFrameworks/RangersAppLogCore.xcframework/ios-arm64/libRangersAppLogCore.a",
+    "sha256": "54ec75cfe59d0d47c3b5cdc5db644ac7470ba1f8e81ca274092dafe8487d4210"
+  },
+  {
+    "path": "XCFrameworks/RangersAppLogHost_CN.xcframework/ios-arm64/libRangersAppLogHost_CN.a",
+    "sha256": "b0386c4557e3737d2ae7c0dcece81bca47e54f9003e84247537f4b5066d1a2b0"
+  },
+  {
+    "path": "XCFrameworks/RangersAppLogLog.xcframework/ios-arm64/libRangersAppLogLog.a",
+    "sha256": "6af6267e885f351b7c968b9df7b08ddb868cae70bb67197fc2df6ff5741bd404"
+  },
+  {
+    "path": "XCFrameworks/RangersAppLogDevTools.xcframework/ios-arm64/libRangersAppLogDevTools.a",
+    "sha256": "3fb09d6e0906c070ef49047b1b923718f385bf68a75a9988c09a0405ab20ca36"
+  },
+  {
+    "path": "XCFrameworks/RangersAppLogEncryptor_VOLC.xcframework/ios-arm64/libRangersAppLogEncryptor_VOLC.a",
+    "sha256": "0739e63bdf28c0fc7a3c3dbe4f8fa17ff111a956c9f3f6a6243c4a5cbbefb4e4"
+  },
+  {
+    "path": "XCFrameworks/RangersAppLogCore.xcframework/ios-arm64_x86_64-simulator/libRangersAppLogCore.a",
+    "sha256": "d1be28dd7d74bc73ca1de2d30b4d288a43e64b4331433ffb0ca3d7ccbd0dba66"
+  },
+  {
+    "path": "XCFrameworks/RangersAppLogHost_CN.xcframework/ios-arm64_x86_64-simulator/libRangersAppLogHost_CN.a",
+    "sha256": "7d1846dc401de29282ef2b6f67c19b8a2614c30ebd973e8c8dbe495258b0ae7e"
+  },
+  {
+    "path": "XCFrameworks/RangersAppLogLog.xcframework/ios-arm64_x86_64-simulator/libRangersAppLogLog.a",
+    "sha256": "285f423152d9948ac7d539c3bcd49f0efa4bdb3ae378d31f241d0ec3ae8767b5"
+  },
+  {
+    "path": "XCFrameworks/RangersAppLogDevTools.xcframework/ios-arm64_x86_64-simulator/libRangersAppLogDevTools.a",
+    "sha256": "67df9de75e3b03e5377935b22dffd47737aeaf47977d8f207226ab03a2068322"
+  },
+  {
+    "path": "XCFrameworks/RangersAppLogEncryptor_VOLC.xcframework/ios-arm64_x86_64-simulator/libRangersAppLogEncryptor_VOLC.a",
+    "sha256": "a2090508f86d53f887211456f13283b305b6ddeefa6f57d54d72f1cc05e1d17a"
+  }
+]
