@@ -14,4 +14,4 @@ SPM 将两套厂商资源构建至 `$(BUILT_PRODUCTS_DIR)/FLSAnalyticsSDK_FLSAna
 
 二进制不进入 Git 历史；Package.swift 使用 v0.1.0 Release 附件固定地址和 SHA-256。附件根目录直接包含对应 XCFramework。Vendor 仅为本机保留的原始输入，不参与远端解析。厂商模块名保持 RangersAppLog、VolcEngineEncryptor，桥接模块为 FLSAnalyticsBridge。
 
-原始包及官方来源、SHA-256、封装步骤见 `Provenance/source.json`、`Provenance/migration.json`，许可见 `Licenses/`。沿用官方发布包附带的 Rangers MIT 许可文本；官方 podspec 的 Copyright 标记也保留于来源记录。`VERIFICATION.md` 是迁移前的历史验证记录，不能代表本次远端构建或真实服务验收。
+原始包及官方来源、SHA-256、封装步骤见 `Provenance/source.json`、`Provenance/migration.json`，许可见 `Licenses/`。沿用官方发布包附带的 Rangers MIT 许可文本；官方 podspec 的 Copyright 标记也保留于来源记录。迁移前的历史验证记录仅留在本机归档，不随包发布；远端包解析、构建和真实服务验收须分别记录。`Provenance/SHA256SUMS` 校验当前仓库源码与资源，`Provenance/legacy-SHA256SUMS.txt` 保留迁移前路径的历史清单；二进制附件校验值以 Package.swift 及 migration.json 为准。
