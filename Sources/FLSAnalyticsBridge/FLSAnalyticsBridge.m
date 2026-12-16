@@ -51,6 +51,13 @@
     return [BDAutoTrack setCurrentUserUniqueID:userID];
 }
 
+- (BOOL)profileSet:(NSDictionary<NSString *,id> *)properties {
+    if (!self.started || !properties) return NO;
+    // Ranger SDK 的 profileSet 为 void 接口；此返回值仅确认调用已提交给已启动的 SDK。
+    [[BDAutoTrack sharedTrack] profileSet:properties];
+    return YES;
+}
+
 /// 官方通知可能来自 SDK 工作线程，只输出无身份、无事件参数的中文阶段日志。
 /// 监听生命周期与 SDK 一致，为进程级。失败通知不带 AppID，不能归属到某个环境。
 + (void)observeRegistrationDiagnostics {

@@ -2,7 +2,7 @@
 
 基于 RangersAppLog 6.17.15 的 iOS 17+ Swift 封装，保留迁移前的厂商版本和调用行为。
 
-通过远端 Swift Package Manager 接入本仓库，链接 `FLSAnalyticsSDK` 产品，`import FLSAnalyticsSDK` 后在主线程通过 `FLSAnalyticsSDK.shared` 操作。首次启动须在隐私授权后显式调用 `start(appID:channel:debug:appName:launchOptions:)`，随后使用 `setUserID`、`event` 和 `showDebugTools`。读取单例不会启动采集，事件返回值只表示本地接收。
+通过远端 Swift Package Manager 接入本仓库，链接 `FLSAnalyticsSDK` 产品，`import FLSAnalyticsSDK` 后在主线程通过 `FLSAnalyticsSDK.shared` 操作。首次启动须在隐私授权后显式调用 `start(appID:channel:debug:appName:launchOptions:)`，随后使用 `setUserID`、`profileSet`、`event` 和 `showDebugTools`。`profileSet` 与 `event` 均须在启动后调用；其返回值只表示调用已交给本地 SDK，不代表服务端已收到。
 
 宿主应用必须在 Other Linker Flags 保留 `$(inherited) -ObjC`。包本身不声明 unsafeFlags，允许作为远端依赖使用。DEBUG 条件只控制封装层调试入口，厂商原有日志行为保持不变。
 

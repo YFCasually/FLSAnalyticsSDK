@@ -53,6 +53,14 @@ public final class FLSAnalyticsSDK {
         guard bridge.setUserID(userID) else { throw SDKError.vendorRejected }
     }
 
+    /// 设置用户级属性；调用仅表示已交给本地 SDK，不代表服务端已收到。
+    @discardableResult
+    public func profileSet(_ properties: [String: Any]) throws -> Bool {
+        guard isStarted else { throw SDKError.notStarted }
+        guard JSONSerialization.isValidJSONObject(properties) else { throw SDKError.invalidEvent }
+        return bridge.profileSet(properties)
+    }
+
     /// 上报到本进程启动时配置的 AppID。properties 必须能表示为 JSON 对象。
     @discardableResult
     public func event(name: String, properties: [String: Any]? = nil) throws -> Bool {
