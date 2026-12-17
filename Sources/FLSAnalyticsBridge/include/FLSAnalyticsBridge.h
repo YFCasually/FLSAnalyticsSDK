@@ -10,6 +10,7 @@ NS_ASSUME_NONNULL_BEGIN
               channel:(NSString *)channel
               appName:(nullable NSString *)appName
                 debug:(BOOL)debug
+     autoTrackEnabled:(BOOL)autoTrackEnabled
         launchOptions:(nullable NSDictionary *)launchOptions;
 /// nil 表示登出，相同身份重复设置返回成功；通过厂商全局身份接口更新。
 - (BOOL)setUserID:(nullable NSString *)userID;

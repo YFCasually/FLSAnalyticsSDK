@@ -10,20 +10,21 @@
 - (BOOL)started { return self.sdkStarted; }
 
 - (BOOL)startWithAppID:(NSString *)appID channel:(NSString *)channel appName:(NSString *)appName
-                debug:(BOOL)debug launchOptions:(NSDictionary *)launchOptions {
+                debug:(BOOL)debug autoTrackEnabled:(BOOL)autoTrackEnabled launchOptions:(NSDictionary *)launchOptions {
     if (self.started) return [[BDAutoTrack sharedTrack].appID isEqualToString:appID];
     BDAutoTrackConfig *config = [BDAutoTrackConfig configWithAppID:appID launchOptions:launchOptions];
     config.channel = channel;
     if (appName) config.appName = appName;
     config.serviceVendor = BDAutoTrackServiceVendorCN;
-    // 显式手动埋点模式，配置必须在全局启动前设置。
+    // 启动前设置原生全埋点开关，预置启动和退出事件由独立开关控制。
     config.trackEventEnabled = YES;
-    config.autoTrackEnabled = NO;
-    // 自动激活负责设备注册后的激活请求，与 UI 无埋点和业务 app_launch 事件独立。
+    config.autoTrackEnabled = autoTrackEnabled;
+    config.launchTerminateEnable = YES;
+    // 自动激活负责设备注册后的激活请求，与全埋点和预置启动事件独立。
     // SDK 仅在应用隐私授权后启动，保留官方默认自动激活，避免注册后停在未激活状态。
     config.autoActiveUser = YES;
     config.logger = nil;
-    // 所有构建均加密、手动埋点并输出厂商诊断，只有调试面板按构建类型启用。
+    // 所有构建均加密、关闭 H5 全埋点并输出厂商诊断，调试面板仅在 Debug 可用。
     config.logNeedEncrypt = YES;
     config.H5AutoTrackEnabled = NO;
     config.showDebugLog = YES;

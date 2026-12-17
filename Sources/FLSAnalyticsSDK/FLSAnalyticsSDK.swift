@@ -18,7 +18,7 @@ public final class FLSAnalyticsSDK {
     public static let shared = FLSAnalyticsSDK()
     public static let version = "6.17.15"
     private let bridge = FLSAnalyticsBridge()
-    private var configuration: (appID: String, channel: String, debug: Bool, appName: String?)?
+    private var configuration: (appID: String, channel: String, debug: Bool, appName: String?, autoTrackEnabled: Bool)?
 
     /// 只创建桥接对象。导入模块、构造对象均不会创建或启动官方 tracker。
     private init() {}
@@ -27,24 +27,27 @@ public final class FLSAnalyticsSDK {
     public var isStarted: Bool { bridge.started }
 
     /// 用户授权采集后显式调用。appName 可选，nil 时不设置厂商 appName。
-    /// 同配置重复调用幂等，切换 AppID 必须重启应用。启动参数只在首次启动传入。
+    /// autoTrackEnabled 控制原生全埋点，预置启动与退出事件由 SDK 独立采集。
+    /// 同配置重复调用幂等，改变配置须重启应用。启动参数只在首次启动传入。
     public func start(appID: String, channel: String, debug: Bool = false, appName: String? = nil,
+                      autoTrackEnabled: Bool = false,
                       launchOptions: [UIApplication.LaunchOptionsKey: Any]? = nil) throws {
         guard !appID.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty,
               !channel.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty else {
             throw SDKError.invalidConfiguration
         }
+        let requested = (appID, channel, debug, appName, autoTrackEnabled)
         if let previous = configuration {
-            guard previous == (appID, channel, debug, appName) else {
+            guard previous == requested else {
                 throw SDKError.alreadyStartedWithDifferentConfiguration
             }
             return
         }
         guard bridge.start(withAppID: appID, channel: channel, appName: appName,
-                           debug: debug, launchOptions: launchOptions) else {
+                           debug: debug, autoTrackEnabled: autoTrackEnabled, launchOptions: launchOptions) else {
             throw SDKError.vendorRejected
         }
-        configuration = (appID, channel, debug, appName)
+        configuration = requested
     }
 
     /// nil 清除用户标识；相同身份重复设置幂等，启动前调用抛出 notStarted。
